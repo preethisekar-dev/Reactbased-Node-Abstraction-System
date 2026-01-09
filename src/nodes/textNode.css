@@ -1,0 +1,156 @@
+/* ============================================
+   TEXT NODE STYLES
+   ============================================ */
+
+.text-node {
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.text-node-textarea {
+  width: 100%;
+  min-height: 60px;
+  max-height: 380px;
+  padding: 8px;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-mono);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  resize: none;
+  overflow-y: auto;
+  transition: all var(--transition-base);
+  line-height: 1.5;
+}
+
+.text-node-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-bg);
+}
+
+.text-node-textarea::placeholder {
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+/* Variable Badges */
+.text-node-variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border-light);
+  align-items: center;
+}
+
+.text-node-variables-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.text-node-variable-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-mono);
+  background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+  color: #1e40af;
+  border-radius: var(--radius-full);
+  border: 1px solid #93c5fd;
+  transition: all var(--transition-base);
+}
+
+.text-node-variable-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+}
+
+/* Handle Labels */
+.text-node-handle {
+  position: relative;
+}
+
+.text-node-handle-label {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--color-bg-darker);
+  color: var(--color-text-inverse);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-mono);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.text-node-handle:hover .text-node-handle-label {
+  opacity: 1;
+}
+
+/* Highlight variables in textarea */
+.text-node-textarea {
+  /* Custom scrollbar for textarea */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-medium) var(--color-bg-tertiary);
+}
+
+.text-node-textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.text-node-textarea::-webkit-scrollbar-track {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.text-node-textarea::-webkit-scrollbar-thumb {
+  background: var(--color-border-medium);
+  border-radius: var(--radius-sm);
+}
+
+.text-node-textarea::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-dark);
+}
+
+/* Animation for new variables */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.text-node-variable-badge {
+  animation: slideInLeft 0.2s ease-out;
+}
+
+/* Responsive sizing */
+.text-node {
+  max-width: 500px;
+  min-width: 250px;
+}
+
+/* Visual feedback for variable detection */
+.text-node-textarea:focus {
+  background: linear-gradient(to bottom, #ffffff 0%, #fefefe 100%);
+}
+
